@@ -1,0 +1,42 @@
+export const BOOK_LIST = [
+  {
+    id: '1',
+    title: 'Cumbres Borrascosas',
+    author: 'Emily Brontë',
+    price: 22.9,
+    color: '#6F8F72',
+    variant: 1,
+  },
+  {
+    id: '2',
+    title: 'En nombre de la rosa',
+    author: 'Umberto Eco',
+    price: 15.95,
+    color: '#D9704F',
+    variant: 2,
+  },
+  {
+    id: '3',
+    title: 'La muerte en Venecia',
+    author: 'Thomas Mann',
+    price: 11.95,
+    color: '#FAF6EF',
+    variant: 3,
+  },
+  {
+    id: '4',
+    title: 'El lobo estepario',
+    author: 'Hermann Hesse',
+    price: 15.5,
+    color: '#D9A441',
+    variant: 4,
+  },
+  {
+    id: '5',
+    title: 'El conde de Montecristo',
+    author: 'Alexandre Dumas',
+    price: 27.0,
+    color: '#6F8F72',
+    variant: 2,
+  },
+]
