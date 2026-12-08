@@ -2,18 +2,20 @@ import { FaBook, FaLock, FaTruck } from 'react-icons/fa'
 import landing from '../assets/landing-collage.png'
 import { BookItem } from '../components/book-item/book-item'
 import { InfoCard } from '../components/info-card/info-card'
+import { useCommonPaths } from '../hooks/use-common-paths'
 import { BOOK_LIST } from '../mocks/book-list'
 import { Button } from '../ui/button/button'
+import { PageAccentTitle } from '../ui/titles/page-accent-title'
 
 export const Landing = () => {
+  const { goToCatalog } = useCommonPaths()
+
   return (
     <>
       <section className="flex flex-row w-full justify-between">
         <div>
           <span className="flex flex-col gap-6">
-            <p className="font-sans text-sm text-accent-medium uppercase font-bold">
-              Librería virtual
-            </p>
+            <PageAccentTitle>Librería virtual</PageAccentTitle>
             <h1 className="font-display w-119.5">
               Encuentra el libro que te acompañe esta temporada
             </h1>
@@ -23,7 +25,9 @@ export const Landing = () => {
             </p>
           </span>
           <div className="flex flex-row gap-3 mt-8">
-            <Button variant="primary">Explorar el catálogo</Button>
+            <Button variant="primary" onClick={goToCatalog}>
+              Explorar el catálogo
+            </Button>
             <Button variant="secondary">Iniciar sesión</Button>
           </div>
         </div>
@@ -43,7 +47,7 @@ export const Landing = () => {
             ))}
           </div>
         </div>
-        <Button variant="tertiary" className="underline">
+        <Button variant="tertiary" className="underline" onClick={goToCatalog}>
           Ver tódo el catálogo
         </Button>
       </section>

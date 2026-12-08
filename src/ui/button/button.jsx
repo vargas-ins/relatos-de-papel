@@ -25,7 +25,7 @@ export const Button = ({
       )}
       {...rest}
     >
-      {children}
+      <span className="flex flex-row gap-2 items-center">{children}</span>
     </button>
   )
 }
