@@ -12,7 +12,7 @@ export const Landing = () => {
 
   return (
     <>
-      <section className="flex flex-row w-full justify-between">
+      <section className="flex flex-col lg:flex-row w-full justify-between">
         <div>
           <span className="flex flex-col gap-6">
             <PageAccentTitle>Librería virtual</PageAccentTitle>
@@ -31,7 +31,7 @@ export const Landing = () => {
             <Button variant="secondary">Iniciar sesión</Button>
           </div>
         </div>
-        <div className="w-175 h-auto ">
+        <div className="w-full lg:w-175 h-auto mt-4 lg:mt-0">
           <img src={landing} alt="Collage de libros" />
         </div>
       </section>
@@ -41,18 +41,15 @@ export const Landing = () => {
           <h2 className="font-display text-accent-strong">
             Selección de la librería
           </h2>
-          <div className="grid grid-cols-4 mt-8 w-250">
+          <div className="grid grid-cols-2 md:grid-cols-4 mt-8 w-full overflow-x-auto gap-3">
             {BOOK_LIST.slice(0, 4).map((book) => (
               <BookItem key={book.id} {...book} />
             ))}
           </div>
         </div>
-        <Button variant="tertiary" className="underline" onClick={goToCatalog}>
-          Ver tódo el catálogo
-        </Button>
       </section>
 
-      <section className="flex flex-row w-full justify-between mt-18">
+      <section className="flex flex-col md:flex-row w-full justify-between mt-18 gap-4">
         <InfoCard
           icon={<FaBook size={20} color="#a8432b" />}
           title="Amplio catálogo"

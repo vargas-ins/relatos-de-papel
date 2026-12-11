@@ -5,7 +5,7 @@ export const InfoCard = ({ className = '', title, description, icon }) => {
     <div
       className={cn(
         'flex flex-col p-6 bg-paper-200 rounded-lg border border-border-card',
-        'w-92.5 gap-3',
+        'w-full gap-2 lg:w-70 xl:w-85 xl:gap-3',
         className,
       )}
     >

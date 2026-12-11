@@ -6,7 +6,7 @@ export const BaseLayout = () => {
   return (
     <>
       <Header />
-      <div className="w-full min-h-[calc(100dvh-280px)] py-18 px-36">
+      <div className="w-full min-h-[calc(100dvh-280px)] py-10 px-15 xl:py-18 xl:px-30">
         <Outlet />
       </div>
       <Footer />
