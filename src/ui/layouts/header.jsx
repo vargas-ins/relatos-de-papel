@@ -1,8 +1,16 @@
 import { FaBook } from 'react-icons/fa'
+import { IoMenu } from 'react-icons/io5'
 import { Link, useLocation } from 'react-router'
 import { CATALOG_PATH } from '../../constants/paths'
 import { useCommonPaths } from '../../hooks/use-common-paths'
 import { Button } from '../button/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../menu/menu'
+import { SearchBar } from '../search-bar/search-bar'
 
 const HeaderContent = () => {
   const { pathname } = useLocation()
@@ -10,20 +18,36 @@ const HeaderContent = () => {
 
   if (pathname === '/')
     return (
-      <>
+      <div className="flex gap-3">
         <Button variant="tertiary" onClick={goToCatalog}>
           Catálogo
         </Button>
         <Button>Iniciar sesión</Button>
-      </>
+      </div>
     )
 
   if (pathname === CATALOG_PATH)
     return (
-      <Button variant="tertiary" onClick={goToCatalog}>
-        <FaBook size={16} />
-        Catálogo
-      </Button>
+      <div className="flex gap-3 w-full justify-end">
+        <SearchBar className="hidden md:inline-flex" />
+        <div className="hidden lg:block">
+          <Button variant="tertiary" onClick={goToCatalog}>
+            <FaBook size={16} />
+            Catálogo
+          </Button>
+        </div>
+        <DropdownMenu className="block lg:hidden">
+          <DropdownMenuTrigger className="border rounded-lg border-border-card-hover p-3">
+            <IoMenu size={16} />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={goToCatalog}>
+              <FaBook size={16} />
+              Catálogo
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     )
 
   return null
@@ -31,13 +55,11 @@ const HeaderContent = () => {
 
 export const Header = () => {
   return (
-    <div className="flex w-full h-20 px-10 lg:px-30 bg-paper-50 border-b border-border-card-hover items-center justify-between">
+    <div className="flex w-full h-20 px-15 xl:px-30 bg-paper-50 border-b border-border-card-hover items-center justify-between">
       <Link to="/">
-        <h3 className="font-display text-ink-900">Relatos de Papel</h3>
+        <h3 className="min-w-55 font-display text-ink-900">Relatos de Papel</h3>
       </Link>
-      <div className="flex flex-row gap-2">
-        <HeaderContent />
-      </div>
+      <HeaderContent />
     </div>
   )
 }

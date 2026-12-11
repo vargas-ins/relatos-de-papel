@@ -1,10 +1,11 @@
 import { BookItem } from '../components/book-item/book-item'
 import { useBookList } from '../hooks/use-book-list'
 import { Button } from '../ui/button/button'
+import { SearchBar } from '../ui/search-bar/search-bar'
 import { PageAccentTitle } from '../ui/titles/page-accent-title'
 
 export const Catalog = () => {
-  const { books, loading, hasMore, getMoreBooks } = useBookList()
+  const { books, coincidences, hasMore, getMoreBooks } = useBookList()
 
   return (
     <section className="flex flex-col w-full justify-between gap-2">
@@ -13,15 +14,18 @@ export const Catalog = () => {
       <p className="font-sans text-lg text-ink-600 ">
         Busca por título o autor para encontrar algo que te guste.
       </p>
-
-      <div className="grid grid-cols-5 mt-8 w-full gap-y-6">
+      <SearchBar className="inline-flex md:hidden mt-3" />
+      {coincidences !== null && (
+        <p className="font-sans text-sm text-ink-900 ">
+          {coincidences} coincidencias de búsqueda.
+        </p>
+      )}
+      <div className="grid grid-cols-[repeat(2,13.75rem)] md:grid-cols-[repeat(3,13.75rem)] lg:grid-cols-[repeat(4,13.75rem)] 2xl:grid-cols-[repeat(5,13.75rem)] col-span-full mt-8 w-full gap-y-6 gap-x-2  justify-between">
         {books.map((book) => (
           <BookItem key={book.id} {...book} />
         ))}
       </div>
-
-      {loading && 'loading...'}
-      {hasMore && !loading && (
+      {hasMore && (
         <div className="flex w-full justify-center mt-4">
           <Button variant="secondary" className="w-fit" onClick={getMoreBooks}>
             Mostrar más

@@ -4,7 +4,7 @@ export const BookItem = ({ title, author, color, variant, price }) => {
   const src = coverDataURI({ title, author, color, variant })
 
   return (
-    <div className="flex flex-col p-4 bg-paper-200 w-55 rounded-lg border border-border-card">
+    <div className="flex flex-col p-4 bg-paper-200 rounded-lg border border-border-card">
       <div className="w-full h-auto">
         <img
           key={title}
