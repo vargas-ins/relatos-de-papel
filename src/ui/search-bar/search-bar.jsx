@@ -21,7 +21,7 @@ export const SearchBar = ({ className }) => {
   return (
     <div
       className={cn(
-        'w-full h-10 max-w-lg gap-3 px-3 relative flex items-center rounded-lg border-border-card border focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20',
+        'w-full h-10 gap-3 px-3 relative flex items-center rounded-lg border-border-card border focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20',
         className,
       )}
     >

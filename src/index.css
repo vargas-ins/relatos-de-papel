@@ -106,7 +106,6 @@ h4 {
   line-height: var(--text-h4--line-height);
 }
 
-/* Tailwind "sm" breakpoint (40rem): smaller heading sizes from sm up */
 @media (min-width: 48rem) {
   :root {
     --text-h1: 3rem;
@@ -116,7 +115,6 @@ h4 {
   }
 }
 
-/* Tailwind "md" breakpoint (48rem): smaller heading sizes from md up */
 @media (min-width: 40rem) {
   :root {
     --text-h1: 2.75rem;

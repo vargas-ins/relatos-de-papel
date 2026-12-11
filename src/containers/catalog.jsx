@@ -4,8 +4,6 @@ import { Button } from '../ui/button/button'
 import { SearchBar } from '../ui/search-bar/search-bar'
 import { PageAccentTitle } from '../ui/titles/page-accent-title'
 
-// "grid lg:grid-cols-[repeat(4,13.75rem)] 2xl:grid-cols-[repeat(5,13.75rem)] col-span-full mt-8 w-full gap-y-6 justify-between bg-accent-medium"
-
 export const Catalog = () => {
   const { books, coincidences, hasMore, getMoreBooks } = useBookList()
 
