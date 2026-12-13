@@ -16,7 +16,7 @@ import { SearchBar } from '../search-bar/search-bar'
 
 const HeaderContent = () => {
   const { pathname } = useLocation()
-  const { goToCatalog } = useCommonPaths()
+  const { goToCatalog, goToLogin } = useCommonPaths()
 
   if (pathname === '/')
     return (
@@ -24,7 +24,7 @@ const HeaderContent = () => {
         <Button variant="tertiary" onClick={goToCatalog}>
           Catálogo
         </Button>
-        <Button>Iniciar sesión</Button>
+        <Button onClick={goToLogin}>Iniciar sesión</Button>
       </div>
     )
 
