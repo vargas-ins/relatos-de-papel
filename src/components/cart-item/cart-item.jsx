@@ -27,11 +27,8 @@ export const CartItem = ({ item, onRemove, onQuantityChange }) => {
         <span className="font-semibold text-accent-strong">
           {formatPrice(price)}
         </span>
-        <div
-          role="group"
-          aria-label={`Cantidad de ${title}`}
-          className="mt-auto flex items-center gap-2 pt-2"
-        >
+        <fieldset className="mt-auto flex items-center gap-2 border-0 p-0 pt-2">
+          <legend className="sr-only">{`Cantidad de ${title}`}</legend>
           <button
             type="button"
             className={ICON_BUTTON}
@@ -56,7 +53,7 @@ export const CartItem = ({ item, onRemove, onQuantityChange }) => {
           >
             <FaPlus size={10} aria-hidden="true" />
           </button>
-        </div>
+        </fieldset>
       </div>
       <button
         type="button"
