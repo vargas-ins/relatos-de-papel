@@ -79,7 +79,7 @@ export const LoginForm = () => {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full justify-center disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-600"
+        className="w-full disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-600 [&>span]:justify-center"
       >
         {isSubmitting ? 'Verificando…' : 'Iniciar sesión'}
       </Button>
