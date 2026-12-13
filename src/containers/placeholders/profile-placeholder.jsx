@@ -1,16 +1,9 @@
-import { useNavigate } from 'react-router'
 import { useAuth } from '../../hooks/use-auth'
 import { Button } from '../../ui/button/button'
 import { PageAccentTitle } from '../../ui/titles/page-accent-title'
 
 export const ProfilePlaceholder = () => {
   const { user, logout } = useAuth()
-  const navigate = useNavigate()
-
-  const handleLogout = () => {
-    navigate('/', { replace: true })
-    logout()
-  }
 
   return (
     <section className="flex flex-col items-start gap-3">
@@ -27,7 +20,7 @@ export const ProfilePlaceholder = () => {
       <p className="font-sans text-ink-600">
         {user.orders.length} pedidos en tu historial.
       </p>
-      <Button variant="secondary" onClick={handleLogout}>
+      <Button variant="secondary" onClick={logout}>
         Cerrar sesión
       </Button>
     </section>
