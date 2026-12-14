@@ -14,8 +14,10 @@ export const BookItem = ({ title, author, color, variant, price }) => {
         />
       </div>
       <div className="flex flex-col mt-3">
-        <span className="font-semibold tx-base text-ink-900">{title}</span>
-        <span className=" tx-sm text-ink-600">{author}</span>
+        <span className="line-clamp-2 min-h-[2lh] font-semibold tx-base text-ink-900">
+          {title}
+        </span>
+        <span className="truncate tx-sm text-ink-600">{author}</span>
         <span className="text-accent-strong font-semibold mt-2">{`€ ${Number(price).toFixed(2)}`}</span>
       </div>
     </div>
