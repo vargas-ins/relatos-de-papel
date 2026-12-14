@@ -8,7 +8,7 @@ import { Button } from '../ui/button/button'
 import { PageAccentTitle } from '../ui/titles/page-accent-title'
 
 export const Landing = () => {
-  const { goToCatalog } = useCommonPaths()
+  const { goToCatalog, goToLogin } = useCommonPaths()
 
   return (
     <>
@@ -28,7 +28,9 @@ export const Landing = () => {
             <Button variant="primary" onClick={goToCatalog}>
               Explorar el catálogo
             </Button>
-            <Button variant="secondary">Iniciar sesión</Button>
+            <Button variant="secondary" onClick={goToLogin}>
+              Iniciar sesión
+            </Button>
           </div>
         </div>
         <div className="w-full lg:w-175 h-auto mt-4 lg:mt-0">

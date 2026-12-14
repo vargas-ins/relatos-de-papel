@@ -1,6 +1,8 @@
 import { FaBook } from 'react-icons/fa'
 import { IoMenu } from 'react-icons/io5'
 import { Link, useLocation } from 'react-router'
+import { CartButton } from '../../components/cart-button/cart-button'
+import { CartDrawer } from '../../components/cart-drawer/cart-drawer'
 import { CATALOG_PATH } from '../../constants/paths'
 import { useCommonPaths } from '../../hooks/use-common-paths'
 import { Button } from '../button/button'
@@ -14,7 +16,7 @@ import { SearchBar } from '../search-bar/search-bar'
 
 const HeaderContent = () => {
   const { pathname } = useLocation()
-  const { goToCatalog } = useCommonPaths()
+  const { goToCatalog, goToLogin } = useCommonPaths()
 
   if (pathname === '/')
     return (
@@ -22,7 +24,7 @@ const HeaderContent = () => {
         <Button variant="tertiary" onClick={goToCatalog}>
           Catálogo
         </Button>
-        <Button>Iniciar sesión</Button>
+        <Button onClick={goToLogin}>Iniciar sesión</Button>
       </div>
     )
 
@@ -55,11 +57,17 @@ const HeaderContent = () => {
 
 export const Header = () => {
   return (
-    <div className="flex w-full h-20 px-15 xl:px-30 bg-paper-50 border-b border-border-card-hover items-center justify-between">
-      <Link to="/">
-        <h3 className="min-w-55 font-display text-ink-900">Relatos de Papel</h3>
-      </Link>
-      <HeaderContent />
-    </div>
+    <>
+      <div className="flex w-full h-20 px-15 xl:px-30 gap-3 bg-paper-50 border-b border-border-card-hover items-center justify-between">
+        <Link to="/">
+          <h3 className="min-w-55 font-display text-ink-900">
+            Relatos de Papel
+          </h3>
+        </Link>
+        <HeaderContent />
+        <CartButton />
+      </div>
+      <CartDrawer />
+    </>
   )
 }
