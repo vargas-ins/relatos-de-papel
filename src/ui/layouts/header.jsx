@@ -115,9 +115,9 @@ const HeaderContent = () => {
 export const Header = () => {
   return (
     <>
-      <div className="flex w-full h-20 px-15 xl:px-30 gap-3 bg-paper-50 border-b border-border-card-hover items-center justify-between">
+      <div className="flex w-full h-20 px-4 md:px-15 xl:px-30 gap-3 bg-paper-50 border-b border-border-card-hover items-center justify-between">
         <Link to="/">
-          <h3 className="min-w-55 font-display text-ink-900">
+          <h3 className="whitespace-nowrap md:min-w-55 font-display text-ink-900">
             Relatos de Papel
           </h3>
         </Link>
