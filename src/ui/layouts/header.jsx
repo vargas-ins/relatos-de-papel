@@ -1,4 +1,4 @@
-import { FaBook, FaRegUser } from 'react-icons/fa'
+import { FaBook, FaHome, FaRegUser } from 'react-icons/fa'
 import { IoMenu } from 'react-icons/io5'
 import { Link, useLocation } from 'react-router'
 import { CartButton } from '../../components/cart-button/cart-button'
@@ -16,7 +16,7 @@ import { SearchBar } from '../search-bar/search-bar'
 
 const HeaderContent = () => {
   const { pathname } = useLocation()
-  const { goToCatalog, goToLogin, goToProfile } = useCommonPaths()
+  const { goToHome, goToCatalog, goToLogin, goToProfile } = useCommonPaths()
 
   if (pathname === '/')
     return (
@@ -34,9 +34,9 @@ const HeaderContent = () => {
         <SearchBar className="hidden md:inline-flex" />
 
         <div className="hidden lg:block">
-          <Button variant="tertiary" onClick={goToCatalog}>
-            <FaBook size={16} />
-            Catálogo
+          <Button variant="tertiary" onClick={goToHome}>
+            <FaHome size={16} />
+            Inicio
           </Button>
         </div>
 
@@ -56,9 +56,9 @@ const HeaderContent = () => {
             <IoMenu size={16} />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onSelect={goToCatalog}>
-              <FaBook size={16} />
-              Catálogo
+            <DropdownMenuItem onSelect={goToHome}>
+              <FaHome size={16} />
+              Inicio
             </DropdownMenuItem>
 
             <DropdownMenuItem onSelect={goToProfile}>
