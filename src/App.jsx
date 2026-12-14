@@ -10,7 +10,7 @@ import {
 import { Catalog } from './containers/catalog'
 import { Landing } from './containers/landing'
 import { LoginPage } from './containers/login'
-import { BookPlaceholder } from './containers/placeholders/book-placeholder'
+import { BookDetail } from './containers/book-detail'
 import { CheckoutPlaceholder } from './containers/placeholders/checkout-placeholder'
 import { Profile } from './containers/profile'
 import { BaseLayout } from './ui/layouts/base-layout'
@@ -23,7 +23,7 @@ function App() {
           <Route index element={<Landing />} />
           <Route path={CATALOG_PATH} element={<Catalog />} />
           <Route path={LOGIN_PATH} element={<LoginPage />} />
-          <Route path={BOOK_PATH} element={<BookPlaceholder />} />
+          <Route path={BOOK_PATH} element={<BookDetail />} />
           <Route element={<ProtectedRoute />}>
             <Route path={PROFILE_PATH} element={<Profile />} />
             <Route path={CHECKOUT_PATH} element={<CheckoutPlaceholder />} />

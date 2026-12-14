@@ -1,4 +1,6 @@
+import { Link } from 'react-router'
 import { BookItem } from '../components/book-item/book-item'
+import { getBookPath } from '../constants/paths'
 import { useBookList } from '../hooks/use-book-list'
 import { Button } from '../ui/button/button'
 import { SearchBar } from '../ui/search-bar/search-bar'
@@ -22,7 +24,14 @@ export const Catalog = () => {
       )}
       <div className="grid grid-cols-[repeat(2,13.75rem)] md:grid-cols-[repeat(3,13.75rem)] lg:grid-cols-[repeat(4,13.75rem)] 2xl:grid-cols-[repeat(5,13.75rem)] col-span-full mt-8 w-full gap-y-6 gap-x-2  justify-between">
         {books.map((book) => (
-          <BookItem key={book.id} {...book} />
+          <Link
+            key={book.id}
+            to={getBookPath(book.id)}
+            aria-label={`Ver ${book.title}, de ${book.author}`}
+            className="block rounded-lg transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-600"
+          >
+            <BookItem {...book} />
+          </Link>
         ))}
       </div>
       {hasMore && (
