@@ -1,6 +1,6 @@
 export const Footer = () => {
   return (
-    <div className="flex flex-col h-50 gap-2 bg-ink-900 px-10 lg:px-30 justify-center">
+    <div className="flex flex-col h-50 gap-2 bg-ink-900 px-10 md:px-15 xl:px-30 justify-center">
       <span>
         <p className="text-h3 font-display font-medium text-paper-50">
           Relatos de Papel
