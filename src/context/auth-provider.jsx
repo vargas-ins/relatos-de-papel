@@ -26,9 +26,17 @@ export const AuthProvider = ({ children }) => {
 
   const logout = useCallback(() => setUser(null), [])
 
+  const addOrder = useCallback((order) => {
+    setUser((current) =>
+      current
+        ? { ...current, orders: [order, ...(current.orders ?? [])] }
+        : current,
+    )
+  }, [])
+
   const value = useMemo(
-    () => ({ user, isAuthenticated: user !== null, login, logout }),
-    [user, login, logout],
+    () => ({ user, isAuthenticated: user !== null, login, logout, addOrder }),
+    [user, login, logout, addOrder],
   )
 
   return <AuthContext value={value}>{children}</AuthContext>
