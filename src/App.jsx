@@ -9,9 +9,9 @@ import {
 } from './constants/paths'
 import { BookDetail } from './containers/book-detail'
 import { Catalog } from './containers/catalog'
+import { Checkout } from './containers/checkout'
 import { Landing } from './containers/landing'
 import { LoginPage } from './containers/login'
-import { CheckoutPlaceholder } from './containers/placeholders/checkout-placeholder'
 import { Profile } from './containers/profile'
 import { BaseLayout } from './ui/layouts/base-layout'
 
@@ -26,7 +26,7 @@ function App() {
           <Route path={BOOK_PATH} element={<BookDetail />} />
           <Route element={<ProtectedRoute />}>
             <Route path={PROFILE_PATH} element={<Profile />} />
-            <Route path={CHECKOUT_PATH} element={<CheckoutPlaceholder />} />
+            <Route path={CHECKOUT_PATH} element={<Checkout />} />
           </Route>
         </Route>
       </Routes>
