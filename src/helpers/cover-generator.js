@@ -8,9 +8,7 @@ function hexToRgb(h) {
   if (h.length === 3)
     h = h
       .split('')
-      .map(function (c) {
-        return c + c
-      })
+      .map((c) => c + c)
       .join('')
   var n = parseInt(h, 16)
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
@@ -19,27 +17,23 @@ function rgbToHex(r) {
   return (
     '#' +
     r
-      .map(function (v) {
-        return Math.round(Math.max(0, Math.min(255, v)))
+      .map((v) =>
+        Math.round(Math.max(0, Math.min(255, v)))
           .toString(16)
-          .padStart(2, '0')
-      })
+          .padStart(2, '0'),
+      )
       .join('')
   )
 }
 function mix(a, b, t) {
   var A = hexToRgb(a),
     B = hexToRgb(b)
-  return rgbToHex(
-    A.map(function (v, i) {
-      return v + (B[i] - v) * t
-    }),
-  )
+  return rgbToHex(A.map((v, i) => v + (B[i] - v) * t))
 }
 function luminance(h) {
-  var c = hexToRgb(h).map(function (v) {
+  var c = hexToRgb(h).map((v) => {
     v /= 255
-    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
   })
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
 }
@@ -64,7 +58,7 @@ function wrap(text, max) {
   var words = String(text).trim().split(/\s+/),
     lines = [],
     cur = ''
-  words.forEach(function (w) {
+  words.forEach((w) => {
     if (!cur) cur = w
     else if ((cur + ' ' + w).length <= max) cur += ' ' + w
     else {
@@ -79,12 +73,7 @@ function fitTitle(title, boxW, boxH, maxFs) {
   for (var fs = maxFs; fs >= 14; fs -= 2) {
     var max = Math.floor(boxW / (fs * 0.58)),
       lines = wrap(title, max)
-    if (
-      lines.every(function (l) {
-        return l.length <= max
-      }) &&
-      lines.length * fs * 1.14 <= boxH
-    )
+    if (lines.every((l) => l.length <= max) && lines.length * fs * 1.14 <= boxH)
       return { fs: fs, lines: lines }
   }
   return { fs: 14, lines: wrap(title, Math.floor(boxW / (14 * 0.58))) }
@@ -102,17 +91,16 @@ function titleSvg(title, cx, cy, boxW, boxH, maxFs) {
     round2(y0) +
     '">' +
     f.lines
-      .map(function (l, i) {
-        return (
+      .map(
+        (l, i) =>
           '<tspan x="' +
           cx +
           '" dy="' +
           (i ? round2(lh) : 0) +
           '">' +
           esc(l) +
-          '</tspan>'
-        )
-      })
+          '</tspan>',
+      )
       .join('') +
     '</text>'
   )
@@ -383,7 +371,7 @@ function variant1(p) {
     [350, 52],
     [50, 548],
     [350, 548],
-  ].forEach(function (c) {
+  ].forEach((c) => {
     s += quatrefoil(c[0], c[1], 15, 1.6, true)
   })
   s += '<path class="cv-pn" d="' + arch(90, 310, 360, 548) + '"/>'
@@ -428,7 +416,7 @@ function variant2(p, id) {
     [348, 52],
     [52, 548],
     [348, 548],
-  ].forEach(function (c) {
+  ].forEach((c) => {
     s += quatrefoil(c[0], c[1], 14, 1.6, true)
   })
   s += quatrefoil(200, 84, 14, 1.6, true) + quatrefoil(200, 516, 14, 1.6, true)
@@ -458,7 +446,7 @@ function variant3(p, id) {
     [344, 56],
     [56, 544],
     [344, 544],
-  ].forEach(function (c) {
+  ].forEach((c) => {
     s +=
       '<circle class="cv-bg" cx="' +
       c[0] +
@@ -489,7 +477,7 @@ function variant4(p, id) {
   ;[
     [38, 38, 324, 84, 79],
     [38, 480, 324, 84, 521],
-  ].forEach(function (b) {
+  ].forEach((b) => {
     s +=
       '<rect class="cv-bg" x="' +
       b[0] +
@@ -508,7 +496,7 @@ function variant4(p, id) {
       '" height="' +
       b[3] +
       '"/>'
-    ;[80, 160, 240, 320].forEach(function (x) {
+    ;[80, 160, 240, 320].forEach((x) => {
       s +=
         '<circle class="cv-o" stroke-width="1.2" cx="' +
         x +
@@ -527,7 +515,7 @@ function variant4(p, id) {
     [342, 150],
     [58, 450],
     [342, 450],
-  ].forEach(function (c) {
+  ].forEach((c) => {
     s +=
       '<circle class="cv-bg" cx="' +
       c[0] +
@@ -618,9 +606,7 @@ function withDefaults(o) {
 
 function coversSVG(items, options) {
   var o = withDefaults(options)
-  return Array.prototype.map.call(items || [], function (item) {
-    return coverSVG(item, o)
-  })
+  return Array.prototype.map.call(items || [], (item) => coverSVG(item, o))
 }
 
 function coverDataURI(item, options) {
@@ -641,7 +627,7 @@ function renderCovers(container, items, options) {
   if (!el) throw new Error('renderCovers: container not found')
   var frag = document.createDocumentFragment(),
     created = []
-  Array.prototype.forEach.call(items || [], function (item, i) {
+  Array.prototype.forEach.call(items || [], (item, i) => {
     var div = document.createElement('div')
     div.className = o.className || 'cover'
     div.innerHTML = coverSVG(item, o)

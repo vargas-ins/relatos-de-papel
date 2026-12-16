@@ -7,10 +7,10 @@ import {
   LOGIN_PATH,
   PROFILE_PATH,
 } from './constants/paths'
+import { BookDetail } from './containers/book-detail'
 import { Catalog } from './containers/catalog'
 import { Landing } from './containers/landing'
 import { LoginPage } from './containers/login'
-import { BookDetail } from './containers/book-detail'
 import { CheckoutPlaceholder } from './containers/placeholders/checkout-placeholder'
 import { Profile } from './containers/profile'
 import { BaseLayout } from './ui/layouts/base-layout'

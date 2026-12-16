@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "format": "biome format --write .",
+    "format": "biome check --write .",
     "check": "biome check .",
     "prepare": "lefthook install"
   },
