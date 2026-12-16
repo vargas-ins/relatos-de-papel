@@ -16,17 +16,7 @@ import { SearchBar } from '../search-bar/search-bar'
 
 const HeaderContent = () => {
   const { pathname } = useLocation()
-  const { goToHome, goToCatalog, goToLogin, goToProfile } = useCommonPaths()
-
-  if (pathname === '/')
-    return (
-      <div className="flex gap-3">
-        <Button variant="tertiary" onClick={goToCatalog}>
-          Catálogo
-        </Button>
-        <Button onClick={goToLogin}>Iniciar sesión</Button>
-      </div>
-    )
+  const { goToHome, goToCatalog, goToProfile } = useCommonPaths()
 
   if (pathname === CATALOG_PATH)
     return (
@@ -109,13 +99,14 @@ const HeaderContent = () => {
         </DropdownMenu>
       </div>
     )
+
   return null
 }
 
 export const Header = () => {
   return (
     <>
-      <div className="flex w-full h-20 px-4 md:px-15 xl:px-30 gap-3 bg-paper-50 border-b border-border-card-hover items-center justify-between">
+      <div className="flex w-full h-20 px-10 md:px-15 xl:px-30 gap-3 bg-paper-50 border-b border-border-card-hover items-center justify-between">
         <Link to="/">
           <h3 className="whitespace-nowrap md:min-w-55 font-display text-ink-900">
             Relatos de Papel
